@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "https://www.akitaonrails.com/2026/11/20/llm-benchmark-v5-quanto-custa-ser-competente-o-suficiente/",
+  "squads": {
+    "payroll": {
+      "roles": 18,
+      "maxActive": 1
+    },
+    "timeTracking": {
+      "roles": 12,
+      "maxActive": 1
+    }
+  },
+  "maxActive": 2,
+  "paidApiAllowed": false,
+  "routes": {
+    "deterministic": [
+      "git",
+      "lint",
+      "tests",
+      "secret-scan"
+    ],
+    "low": "local",
+    "medium": "authorized-standard",
+    "high": "authorized-strong"
+  },
+  "highRisk": [
+    "authentication",
+    "tenant-isolation",
+    "payroll-calculation",
+    "biometrics",
+    "labor-compliance",
+    "database-migration"
+  ],
+  "maxAttempts": 2,
+  "context": {
+    "maxFiles": 12,
+    "stablePrefix": true,
+    "redactSecrets": true
+  },
+  "metrics": [
+    "input_uncached",
+    "cache_read",
+    "cache_write",
+    "output",
+    "reasoning",
+    "elapsed_ms",
+    "accepted",
+    "attempts"
+  ],
+  "gates": [
+    "tests",
+    "secret-scan",
+    "independent-review",
+    "ci"
+  ],
+  "missingTelemetry": null
+}
