@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "mode": "proposal_requires_runner",
+  "reference": "https://www.akitaonrails.com/2026/11/20/llm-benchmark-v5-quanto-custa-ser-competente-o-suficiente/",
+  "limits": {
+    "parallel_tasks": 2,
+    "max_attempts_per_tier": 2,
+    "max_round_minutes": 45,
+    "paid_api_budget_usd": 0,
+    "require_usage_telemetry": true
+  },
+  "routing": {
+    "routine": "lowest_cost_validated_available",
+    "implementation": "standard_validated_available",
+    "high_risk": "strongest_authorized_available",
+    "fallback": "pause_if_unavailable_or_budget_unknown"
+  },
+  "context": {
+    "stable_prefix": true,
+    "changed_files_only": true,
+    "redact_sensitive_data": true,
+    "record": [
+      "input_uncached",
+      "cache_read",
+      "cache_write",
+      "output",
+      "reasoning",
+      "elapsed_ms",
+      "estimated_cost",
+      "quality_gate"
+    ]
+  },
+  "squads": {
+    "payroll": {
+      "role_count": 18,
+      "backlog": "H07-H11"
+    },
+    "time_tracking": {
+      "role_count": 12,
+      "backlog": "#59"
+    }
+  },
+  "workflow": [
+    "po_select_ready",
+    "implement",
+    "local_tests",
+    "secret_scan",
+    "independent_review",
+    "ci",
+    "merge_if_all_required_checks_pass"
+  ],
+  "security": {
+    "scan_history_before_release": true,
+    "scan_diff_before_push": true,
+    "synthetic_fixtures_only": true,
+    "tenant_isolation_tests": true,
+    "high_risk_review": [
+      "architecture",
+      "security",
+      "qa"
+    ],
+    "no_self_approval": true,
+    "no_branch_protection_bypass": true,
+    "stop_on_secret": true
+  },
+  "metrics": {
+    "primary": "cost_per_validated_delivery",
+    "secondary": [
+      "latency",
+      "retry_rate",
+      "cache_hit",
+      "escaped_defects"
+    ]
+  }
+}
