@@ -1,0 +1,22 @@
+name: Agent router CI
+on:
+  pull_request:
+    paths:
+      - 'scripts/agent-router*.mjs'
+      - 'docs/agent-routing-policy.json'
+      - '.github/workflows/agent-router-ci.yml'
+permissions:
+  contents: read
+jobs:
+  router-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run router unit tests
+        run: node --test scripts/agent-router.test.mjs
