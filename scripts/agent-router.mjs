@@ -6,9 +6,16 @@ export function selectAgent(policy, task, agents, state) {
       !Number.isInteger(state.attempts) || state.attempts < 0 || state.attempts >= limits.max_attempts_per_tier ||
       state.secretDetected !== false) return null;
   if (!['routine','implementation','high_risk'].includes(task.risk)) return null;
+  const budget = limits.max_round_tokens;
+  const used = state.usedTokens;
+  const reserved = state.reservedTokens;
+  if (![budget, used, reserved].every(Number.isSafeInteger) ||
+      budget <= 0 || used < 0 || reserved < 0 || used > budget ||
+      reserved > budget - used) return null;
+  const remaining = budget - used - reserved;
   const eligible = agents.filter(a => a.authorized === true && a.available === true &&
     a.validated === true && a.telemetry === true && a.estimatedCostUsd === 0 &&
-    Number.isFinite(a.quality) && Number.isFinite(a.estimatedTokens) && a.estimatedTokens >= 0 &&
+    Number.isFinite(a.quality) && Number.isSafeInteger(a.estimatedTokens) && a.estimatedTokens > 0 && a.estimatedTokens <= remaining &&
     a.quality >= ({routine:1,implementation:2,high_risk:3}[task.risk]));
   eligible.sort((a,b) => task.risk === 'high_risk'
     ? b.quality-a.quality || a.estimatedTokens-b.estimatedTokens
