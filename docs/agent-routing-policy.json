@@ -7,7 +7,8 @@
     "max_attempts_per_tier": 2,
     "max_round_minutes": 45,
     "paid_api_budget_usd": 0,
-    "require_usage_telemetry": true
+    "require_usage_telemetry": true,
+    "max_round_tokens": 32000
   },
   "routing": {
     "routine": "lowest_cost_validated_available",
