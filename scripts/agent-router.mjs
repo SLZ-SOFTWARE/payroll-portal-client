@@ -22,3 +22,32 @@ export function selectAgent(policy, task, agents, state) {
     : a.estimatedTokens-b.estimatedTokens || b.quality-a.quality);
   return eligible[0]?.id ?? null;
 }
+
+// Single-process ledger. Reserve synchronously before dispatch; never share across workers.
+export function createTokenLedger(budget) {
+  if (!Number.isSafeInteger(budget) || budget <= 0) throw new RangeError('Invalid budget');
+  let used = 0, reserved = 0, blocked = false;
+  const pending = new Map();
+  return {
+    snapshot: () => ({usedTokens: used, reservedTokens: reserved, blocked}),
+    reserve(id, tokens) {
+      if (blocked || typeof id !== 'string' || !id || pending.has(id) ||
+          !Number.isSafeInteger(tokens) || tokens <= 0 || tokens > budget - used - reserved) return false;
+      pending.set(id, tokens);
+      reserved += tokens;
+      return true;
+    },
+    settle(id, actual) {
+      if (!pending.has(id)) throw new Error('Unknown reservation');
+      if (!Number.isSafeInteger(actual) || actual < 0 || actual > Number.MAX_SAFE_INTEGER - used) {
+        blocked = true;
+        throw new RangeError('Invalid usage telemetry');
+      }
+      const allocation = pending.get(id);
+      pending.delete(id);
+      reserved -= allocation;
+      used += actual;
+      if (actual > allocation || used > budget - reserved) blocked = true;
+    }
+  };
+}
