@@ -1,10 +1,28 @@
-:root { font-family: Inter, Arial, sans-serif; color-scheme: dark; }
-body { margin: 0; padding: 1rem; background: #111827; color: #e5e7eb; }
-header { margin-bottom: 1rem; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-.card { background: #1f2937; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
-input, button { box-sizing: border-box; width: 100%; margin: .25rem 0; padding: .65rem; border-radius: 6px; border: 1px solid #374151; }
-button { cursor: pointer; background: #2563eb; color: white; border: 0; }
-#log-panel { max-height: 220px; overflow: auto; background: #111827; padding: .5rem; border-radius: 6px; }
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color-scheme: dark;
+  --surface: #111827;
+  --panel: #1f2937;
+  --text: #e5e7eb;
+  --border: #64748b;
+  --primary: #1d4ed8;
+  --focus: #93c5fd;
+  --space: 1rem;
+  --radius: 10px;
+  --shadow: 0 4px 16px rgb(0 0 0 / 15%);
+}
+body { margin: 0; padding: var(--space); background: var(--surface); color: var(--text); line-height: 1.5; }
+header { margin-bottom: var(--space); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space); }
+.card { min-width: 0; background: var(--panel); border-radius: var(--radius); padding: var(--space); margin-bottom: var(--space); box-shadow: var(--shadow); }
+input, select, button { box-sizing: border-box; width: 100%; min-height: 44px; margin: .25rem 0; padding: .65rem; border-radius: 6px; border: 1px solid var(--border); font: inherit; }
+button { cursor: pointer; background: var(--primary); color: white; border: 0; }
+button:disabled { cursor: not-allowed; opacity: .65; }
+:where(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+#log-panel { max-height: 220px; overflow: auto; background: var(--surface); padding: .5rem; border-radius: 6px; }
 .log-ok { color: #86efac; } .log-err { color: #fca5a5; } .log-info { color: #93c5fd; }
-pre { white-space: pre-wrap; word-break: break-word; background: #111827; padding: .5rem; border-radius: 6px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); padding: .5rem; border-radius: 6px; }
+@media (max-width: 480px) {
+  body { padding: .75rem; }
+  .card { padding: .75rem; }
+}
