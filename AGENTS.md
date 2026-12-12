@@ -23,7 +23,7 @@
 
 ## Hourly squad cadence
 - PO keeps one READY functional item per squad.
-- Ponto squad owns the attendance epic #59 and H07-H11 execution path; Holerite work must stay on its own payroll stories and repositories.
-- Holerite squad: prioritize the smallest testable Java/Spring slice linked to its current READY payroll story.
-- Ponto squad: prioritize the next tenant-safe, idempotent, auditable attendance slice under #59/H07-H11.
+- The **Ponto squad owns EPIC-PONTO #59 and its H07-H11 execution path**. This is a separate workstream from Holerite.
+- The **Holerite squad must not claim #59/H07-H11**; it owns only payroll stories and their correct backend/portal repositories.
+- When a H07-H11 implementation belongs in a backend/time-tracking repository, record the handoff in the portal and advance only a non-blocking portal slice here.
 - If the correct implementation repository is not this portal repository, record the handoff and advance a non-blocking portal slice instead.
